@@ -42,7 +42,7 @@ class ConfigError(ValueError):
 
 @dataclass(frozen=True)
 class AgentConfig:
-    agent_name: str = "Trợ lý Day 26"
+    agent_name: str = "Gia sư Voice Agent"
     language: str = "vi"
     greeting: str = ""
     persona: str = ""
@@ -152,7 +152,7 @@ def load_config(env: Mapping[str, str] | None = None) -> AgentConfig:
         knowledge = PROJECT_ROOT / knowledge
 
     cfg = AgentConfig(
-        agent_name=get("AGENT_NAME", "Trợ lý Day 26"),
+        agent_name=get("AGENT_NAME", "Gia sư Voice Agent"),
         language=get("AGENT_LANGUAGE", "vi") or "vi",
         greeting=get("AGENT_GREETING"),
         persona=get("AGENT_PERSONA"),
@@ -185,9 +185,7 @@ def mask_secret(value: str) -> str:
     value = value.strip()
     if value in PLACEHOLDER_KEYS:
         return "<chưa đặt>"
-    if len(value) <= 8:
-        return "****"
-    return f"{value[:4]}…{value[-4:]}"
+    return "<đã cấu hình>"
 
 
 # ---------------------------------------------------------------------- private

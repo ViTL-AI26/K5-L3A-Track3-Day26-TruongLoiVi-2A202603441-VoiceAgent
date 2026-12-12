@@ -59,3 +59,23 @@ def test_project_knowledge_base_is_valid():
     assert len(kb) >= 5
     questions = [e.question for e in kb.entries]
     assert len(questions) == len(set(questions)), "Có câu hỏi bị trùng heading"
+
+
+@pytest.mark.parametrize(
+    ("query", "expected"),
+    [
+        ("What is VAD and why is it needed?", "VAD phát hiện giọng nói là gì?"),
+        (
+            "What is the difference between STT and TTS?",
+            "STT và TTS khác nhau thế nào?",
+        ),
+    ],
+)
+def test_project_knowledge_supports_documented_english_baseline_questions(
+    base_env, query, expected
+):
+    cfg = load_config({**base_env, "KNOWLEDGE_PATH": str(ROOT / "knowledge" / "faq.md")})
+    kb = KnowledgeBase.from_file(cfg.knowledge_path)
+    result = search_knowledge(kb, cfg, query)
+    assert result["found"] is True
+    assert result["results"][0]["question"] == expected

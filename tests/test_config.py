@@ -74,3 +74,4 @@ def test_summary_never_leaks_api_key(base_env):
     rendered = repr(cfg) + str(cfg.summary())
     assert base_env["OPENAI_API_KEY"] not in rendered
     assert mask_secret("sk-replace_me") == "<chưa đặt>"
+    assert mask_secret("sk-test-not-a-real-key") == "<đã cấu hình>"

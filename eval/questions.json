@@ -1,12 +1,86 @@
 [
-  {"question": "voice agent là cái gì vậy", "expect": "Voice agent là gì?"},
-  {"question": "pipeline cascade hoạt động ra sao", "expect": "Pipeline cascade STT LLM TTS hoạt động như thế nào?"},
-  {"question": "STT là gì", "expect": "Speech-to-Text STT là gì?"},
-  {"question": "tổng hợp giọng nói text to speech", "expect": "Text-to-Speech TTS là gì?"},
-  {"question": "VAD dùng để làm gì", "expect": "VAD phát hiện giọng nói là gì?"},
-  {"question": "do tre cua voice agent", "expect": "Độ trễ latency trong voice agent là gì?"},
-  {"question": "cách giảm độ trễ cho bot", "expect": "Làm sao để giảm độ trễ?"},
-  {"question": "ngắt lời bot khi nó đang nói", "expect": "Barge-in hay ngắt lời là gì?"},
-  {"question": "giá vàng hôm nay bao nhiêu", "expect": null},
-  {"question": "thời tiết Hà Nội ngày mai", "expect": null}
+  {
+    "question": "Voice agent có thể làm gì trong một cuộc trò chuyện?",
+    "expect": "Voice agent là gì?"
+  },
+  {
+    "question": "Âm thanh được xử lý theo thứ tự nào trong pipeline cascade?",
+    "expect": "Pipeline cascade STT LLM TTS hoạt động như thế nào?"
+  },
+  {
+    "question": "STT biến lời nói của người dùng thành dạng gì?",
+    "expect": "Speech-to-Text STT là gì?"
+  },
+  {
+    "question": "Text to speech tạo ra đầu ra gì?",
+    "expect": "Text-to-Speech TTS là gì?"
+  },
+  {
+    "question": "What is the difference between STT and TTS?",
+    "expect": "STT và TTS khác nhau thế nào?"
+  },
+  {
+    "question": "What is VAD and why is it needed?",
+    "expect": "VAD phát hiện giọng nói là gì?"
+  },
+  {
+    "question": "Bot hay cắt lời khi em ngập ngừng, nên xem VAD_STOP_SECS thế nào?",
+    "expect": "VAD_STOP_SECS ảnh hưởng cuộc hội thoại ra sao?"
+  },
+  {
+    "question": "Latency của voice agent được tính từ những phần nào?",
+    "expect": "Độ trễ latency trong voice agent là gì?"
+  },
+  {
+    "question": "Có cách nào giảm độ trễ mà không làm bot cắt lời quá nhiều không?",
+    "expect": "Làm sao để giảm độ trễ?"
+  },
+  {
+    "question": "Barge-in có phải là cho người dùng ngắt lời bot không?",
+    "expect": "Barge-in hay ngắt lời là gì?"
+  },
+  {
+    "question": "Function calling giúp LLM bám vào tài liệu bằng cách nào?",
+    "expect": "Function calling giúp gì cho voice agent?"
+  },
+  {
+    "question": "Knowledge base của project được viết theo cấu trúc Markdown nào?",
+    "expect": "Knowledge base trong project là gì?"
+  },
+  {
+    "question": "search_knowledge xếp hạng tài liệu bằng cách nào?",
+    "expect": "search_knowledge hoạt động như thế nào?"
+  },
+  {
+    "question": "Nếu tăng KB_MIN_SCORE thì agent có thể gặp rủi ro gì?",
+    "expect": "KB_MIN_SCORE dùng để làm gì?"
+  },
+  {
+    "question": "KB_TOP_K lớn hơn thì ảnh hưởng tới prompt ra sao?",
+    "expect": "KB_TOP_K dùng để làm gì?"
+  },
+  {
+    "question": "Pipecat ghép những thành phần nào của voice agent?",
+    "expect": "Pipecat là gì?"
+  },
+  {
+    "question": "Khác nhau giữa voice-agent ask và voice-agent eval là gì?",
+    "expect": "voice-agent ask và voice-agent eval dùng để làm gì?"
+  },
+  {
+    "question": "Bot có thể kiểm tra điểm hoặc đăng ký môn học cho em không?",
+    "expect": "Agent có thể giúp gì và không thể giúp gì?"
+  },
+  {
+    "question": "Thời tiết ở Hà Nội ngày mai thế nào?",
+    "expect": null
+  },
+  {
+    "question": "Giá vàng SJC hôm nay bao nhiêu?",
+    "expect": null
+  },
+  {
+    "question": "Số dư tài khoản ngân hàng của tôi là bao nhiêu?",
+    "expect": null
+  }
 ]

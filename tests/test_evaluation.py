@@ -4,7 +4,7 @@ import json
 
 import pytest
 
-from voice_agent.cli import EVAL_PATH, MIN_EVAL_ACCURACY
+from voice_agent.cli import EVAL_PATH, MIN_EVAL_ACCURACY, MIN_EVAL_CASES, MIN_OUT_OF_SCOPE
 from voice_agent.config import load_config
 from voice_agent.evaluation import accuracy, load_cases, run_eval
 from voice_agent.knowledge import KnowledgeBase
@@ -28,7 +28,10 @@ def test_project_eval_set_meets_accuracy(base_env):
     headings = {e.question for e in kb.entries}
     unknown = [c.expect for c in cases if c.expect is not None and c.expect not in headings]
     assert not unknown, f"expect không khớp heading nào trong KB: {unknown}"
-    assert any(c.expect is None for c in cases), "Cần ít nhất một câu ngoài phạm vi"
+    assert len(cases) >= MIN_EVAL_CASES, f"Cần ít nhất {MIN_EVAL_CASES} câu eval"
+    assert sum(c.expect is None for c in cases) >= MIN_OUT_OF_SCOPE, (
+        f"Cần ít nhất {MIN_OUT_OF_SCOPE} câu ngoài phạm vi"
+    )
     results = run_eval(kb, cfg, cases)
     failed = [(r.case.question, r.got) for r in results if not r.passed]
     assert accuracy(results) >= MIN_EVAL_ACCURACY, f"Sai: {failed}"
